@@ -19,8 +19,9 @@ int main (int argc, char *argv[]) {
   int useNullSeparator = 0;  // Default is no null separator
   char *channel ;
   char *body ;
+  char *pattern = "**";       // Default pattern
 
-  // Check for command-line options
+  // Check for command-line options, keep the last non-option argument as pattern
   for (int i = 1; i < argc; i++) {
       if (argv[i][0] == '-') {
           if (argv[i][1] == 'n') {
@@ -32,10 +33,12 @@ int main (int argc, char *argv[]) {
               fprintf(stderr, "Unknown option: %s\n", argv[i]);
               return 1;
           }
+      } else {
+          pattern = argv[i];
       }
   }
 
-  int sockId = hbc_get((argc < 2 ? "**" : argv[1]), NULL, NULL);
+  int sockId = hbc_get(pattern, NULL, NULL);
   fprintf(stderr,"sockId %d\n", sockId);
   while (1) {
     if (hbc_wait(sockId, &channel, &body)) break ;
